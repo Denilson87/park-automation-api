@@ -15,6 +15,14 @@ func CheckIn(c *fiber.Ctx) error {
 	if err := c.BodyParser(ticket); err != nil {
 		return c.Status(400).JSON(fiber.Map{"error": "Invalid request body"})
 	}
+
+	var ticketExists models.Ticket
+	err := database.DB.Where("number_plate =? AND active = ?", ticket.Number_plate, true).First(&ticketExists).Error
+	if err == nil {
+		return c.Status(400).JSON(fiber.Map{"error": "This vehicle is already checked in",
+			"Since":     ticketExists.EntryTime.Format("2006-01-02 15:04:05"),
+			"Ticket_ID": ticketExists.ID})
+	}
 	ticket.EntryTime = time.Now()
 	ticket.Active = true
 	database.DB.Create(ticket)

@@ -1,10 +1,9 @@
 package main
 
 import (
+	"github.com/gofiber/fiber/v2"
 	"park-automation-api/database"
 	"park-automation-api/handlers"
-
-	"github.com/gofiber/fiber/v2"
 )
 
 func main() {
