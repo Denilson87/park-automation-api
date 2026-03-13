@@ -1,11 +1,12 @@
 package handlers
 
 import (
-	"github.com/gofiber/fiber/v2"
 	"math"
 	"park-automation-api/database"
 	"park-automation-api/models"
 	"time"
+
+	"github.com/gofiber/fiber/v2"
 )
 
 // Register entry time
